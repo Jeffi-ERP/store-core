@@ -1,11 +1,11 @@
-<!-- Managed from AloysJehwin/Jeffi_Stores (oss/templates); edits here are overwritten by the next export. -->
+<!-- Managed from AloysJehwin/Jeffi_Stores (infra/oss/templates); edits here are overwritten by the next export. -->
 <p align="center"><a href="https://github.com/Jeffi-ERP"><img src="https://raw.githubusercontent.com/Jeffi-ERP/.github/main/assets/jeffi-erp-logo.svg" width="64" alt="Jeffi ERP"></a></p>
 
 # store-core
 
 Shared core of the Next.js apps: UI components, domain logic, database access, auth and middleware.
 
-Part of [Jeffi ERP](https://github.com/Jeffi-ERP), where the Jeffi Stores commerce platform is developed in the open. In the workspace this repo is `packages/store-core/`. It builds and tests inside the assembled workspace, not on its own.
+Part of [Jeffi ERP](https://github.com/Jeffi-ERP), where the Jeffi Stores commerce platform is developed in the open. In the workspace this repo is `infra/shared/store-core/`. It builds and tests inside the assembled workspace, not on its own.
 
 ## Set up
 
@@ -15,7 +15,7 @@ cd jeffi-erp
 npm run setup -- --creds offline       # clones every Jeffi ERP repo, then the database, .env.local and a local admin
 ```
 
-[Set up the workspace](https://github.com/Jeffi-ERP/.github/blob/main/CONTRIBUTING.md#set-up-the-workspace) has the details and the same steps by hand. You never need Jeffi Stores' own keys. To change this repo, fork it and add your fork as a remote inside `packages/store-core/`.
+[Set up the workspace](https://github.com/Jeffi-ERP/.github/blob/main/CONTRIBUTING.md#set-up-the-workspace) has the details and the same steps by hand. You never need Jeffi Stores' own keys. To change this repo, fork it and add your fork as a remote inside `infra/shared/store-core/`.
 
 ## How a change gets in
 
@@ -24,21 +24,21 @@ npm run setup -- --creds offline       # clones every Jeffi ERP repo, then the d
 3. When both pass, a maintainer squash-merges it. The merge runs pre-build and build, then waits for a maintainer to approve the promotion.
 4. After approval the change is opened as a pull request on [AloysJehwin/Jeffi_Stores](https://github.com/AloysJehwin/Jeffi_Stores) and ships with a later release. While an earlier change from this repo is still open there, it joins that pull request as its own commit, author kept, and the review starts again. The export from that release brings it back here.
 
-`.github/`, `LICENSE`, `docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
+`.github/`, `LICENSE`, `infra/docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
 
 ## Checks
 
 | Stage | Check | Command (from the workspace root) |
 |---|---|---|
-| PR checks (after `ok-to-test`) | Conventions | `node scripts/check-conventions.mjs --repo store-core` |
-| PR checks (after `ok-to-test`) | Lint | `npx next lint controller-service --dir ../packages/store-core/src` |
-| PR checks (after `ok-to-test`) | Type check | `npx tsc --noEmit -p packages/store-core/tsconfig.typecheck.json` |
-| PR checks (after `ok-to-test`) | Unit tests | `npx vitest run --project store-core` |
-| Pre-build (after merge) | Lint | `npx next lint controller-service --dir ../packages/store-core/src` |
-| Pre-build (after merge) | Type check | `npx tsc --noEmit -p packages/store-core/tsconfig.typecheck.json` |
+| PR checks (after `ok-to-test`) | Conventions | `node infra/scripts/check-conventions.mjs --repo store-core` |
+| PR checks (after `ok-to-test`) | Lint | `npx next lint controller-service --dir ../infra/shared/store-core/src` |
+| PR checks (after `ok-to-test`) | Type check | `npx tsc --noEmit -p infra/shared/store-core/tsconfig.typecheck.json` |
+| PR checks (after `ok-to-test`) | Unit tests | `npx vitest run --config infra/vitest.config.ts --project store-core` |
+| Pre-build (after merge) | Lint | `npx next lint controller-service --dir ../infra/shared/store-core/src` |
+| Pre-build (after merge) | Type check | `npx tsc --noEmit -p infra/shared/store-core/tsconfig.typecheck.json` |
 | Pre-build (after merge) | Type check · admin | `npx tsc --noEmit -p admin-service/tsconfig.typecheck.json` |
 | Pre-build (after merge) | Type check · storefront | `npx tsc --noEmit -p storefront-service/tsconfig.typecheck.json` |
-| Build (after merge) | Unit tests | `npx vitest run --project store-core` |
+| Build (after merge) | Unit tests | `npx vitest run --config infra/vitest.config.ts --project store-core` |
 | Build (after merge) | Build · storefront | `npm run build:storefront` |
 
 Run a stage locally from the workspace root: `node oss/checks.mjs store-core pr`.

@@ -87,6 +87,18 @@ export const CRON_JOBS: readonly CronJob[] = [
     tenantScope: 'tasks:read',
   },
   {
+    // Purchase order shipments: late notices, and Ship24 trackers with the store's own account (lib/purchasing/po-shipment-tracking.ts).
+    id: 'po_shipments',
+    name: 'Purchase order shipments',
+    path: '/api/cron/po-shipments',
+    method: 'GET',
+    intervalMs: 30 * MIN,
+    intervalLabel: 'every 30 min',
+    startDelayMs: 125 * SEC,
+    lockTtlMs: 30 * MIN - MIN,
+    tenantScope: 'inventory:read',
+  },
+  {
     // Task tracker: each admin's daily digest email, at the hour they picked (lib/tasks/digest.ts).
     id: 'task_digest',
     name: 'Task digest',
@@ -1018,7 +1030,7 @@ export const CRON_PING_PATH = '/api/cron/ping'
 /** A new store's AI-built first site (the controller's build_site provisioning step). */
 export const SITE_BUILD_PATH = '/api/cron/site-build'
 
-// IN_PROCESS_CRON=false hands scheduling to Kubernetes CronJobs (deploy/k8s), so pods never self-schedule.
+// IN_PROCESS_CRON=false hands scheduling to Kubernetes CronJobs (infra/deploy/k8s), so pods never self-schedule.
 export function inProcessCronEnabled(env: Record<string, string | undefined> = process.env): boolean {
   return env.IN_PROCESS_CRON !== 'false'
 }

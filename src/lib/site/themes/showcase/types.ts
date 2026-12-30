@@ -2,7 +2,7 @@ import type { UiStyleId } from '../../studio/ui-styles'
 import type { Trade } from '@/lib/showcase/words'
 
 // The ready-made Showcase designs: a design is a list of section versions of one look, each version a section written
-// once (scripts/site-themes/showcase/<look>/<kind>.<variant>.jsx) that reads every word through <Words>. A version
+// once (infra/scripts/site-themes/showcase/<look>/<kind>.<variant>.jsx) that reads every word through <Words>. A version
 // may need something of the business (a photo, three works, prices); a page is made only of versions whose needs it
 // meets, so no picture place stays empty and no row stays half full.
 
@@ -55,6 +55,8 @@ export interface ShowcaseDesign {
   trades: Trade[]
   /** What it needs to look as meant: a business without it is offered other designs first. */
   needs: Need[]
+  /** Kinds of business it was made for (trades.ts), offered to them first. */
+  kinds?: string[]
 }
 
 /** A look's versions as the generator writes them (versions/<look>.json). */
